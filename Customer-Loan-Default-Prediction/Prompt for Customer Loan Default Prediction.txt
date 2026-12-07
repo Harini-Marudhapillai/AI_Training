@@ -1,0 +1,42 @@
+LLM : Copilot
+
+# CONTEXT
+I am a student doing a Banking and Finance project on customer loan default prediction. I will run the code in Google Colab and show the output in Power BI Desktop on my PC. I cannot use GitHub tokens, Google Drive mounting or Google sign-in, as they give me errors or are too complicated. The Power BI connection must work through a simple web link that I paste in Power BI using Get Data > Web.
+
+# OBJECTIVE
+Write very simple Python code for one Google Colab cell that does the following:
+
+1. Create a pandas DataFrame inside the code with only 5 customers and these columns: Customer_ID, Name, Age, Monthly_Income, Loan_Amount, Credit_Score, Missed_Payments, Employment_Years, Defaulted (Yes/No). Include 3 customers who did not default and 2 who defaulted. The defaulters should have a low credit score, high loan amount and more missed payments.
+
+2. Train a RandomForestClassifier from scikit-learn using Age, Monthly_Income, Loan_Amount, Credit_Score, Missed_Payments and Employment_Years as inputs, and Defaulted as the output.
+
+3. Predict for all customers and add these columns:
+   - Default_Probability_% (using predict_proba)
+   - Predicted_Default (Yes/No)
+   - Risk_Level: High if 60% or more, Medium if 30% to 59%, Low if below 30%
+
+4. Save the result as output.csv.
+
+5. Make output.csv available through a public web link without any token or account:
+   - Download the cloudflared Linux binary with wget from the official GitHub releases link
+   - Start a Python http.server in the background in the folder that has output.csv
+   - Start a cloudflared quick tunnel (no account) pointing to that server, and read its output to find the trycloudflare.com address
+   - Print the final link ending in /output.csv
+   - Keep the cell running with a loop so the link stays alive, and tell me to stop the cell when finished
+
+# STYLE
+Beginner-level code with numbered steps and short comments. Use only pandas, scikit-learn, subprocess, time and re. Keep everything in one cell.
+
+# TONE
+Clear and friendly, like a teacher explaining to a beginner. Avoid jargon.
+
+# AUDIENCE
+A college student with basic Python knowledge who is new to machine learning, Colab and Power BI.
+
+# RESPONSE
+Give the response in this order:
+1. The complete code in one code block
+2. Short steps to connect the printed link in Power BI (Get Data > Web)
+3. A short note on what to do each time I change values and rerun, including that the link changes on every run
+4. A simple dashboard layout: pie chart of Risk_Level, bar chart of Default_Probability_% by customer, and a table with a slicer
+5. Two lines explaining how to read the output
